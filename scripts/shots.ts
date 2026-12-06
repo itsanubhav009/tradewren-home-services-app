@@ -18,6 +18,18 @@ const UPWORK = path.join(ROOT, 'upwork')
 const phoneCtx = (b: Browser, video?: string): Promise<BrowserContext> =>
   b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: video ? 2 : 3, isMobile: true, hasTouch: true, reducedMotion: 'reduce', ...(video ? { recordVideo: { dir: video, size: { width: 780, height: 1688 } } } : {}) })
 
+async function go(page: Page, url: string) {
+  for (let i = 1; ; i++) {
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+      return
+    } catch (e) {
+      if (i >= 3) throw e
+      await page.waitForTimeout(2000)
+    }
+  }
+}
+
 async function settle(page: Page, ms = 700) {
   await page.waitForLoadState('networkidle', { timeout: 30_000 }).catch(() => {})
   await page.evaluate(() => document.fonts.ready)
@@ -32,10 +44,10 @@ async function screens(browser: Browser) {
   console.log('screens')
   const ctx = await phoneCtx(browser)
   const page = await ctx.newPage()
-  await page.goto(BASE + '/onboarding'); await settle(page); await shot(page, 'mobile-onboarding')
-  await page.goto(BASE + '/home'); await settle(page); await shot(page, 'mobile-home')
-  await page.goto(BASE + '/category/plumbing'); await settle(page); await shot(page, 'mobile-providers')
-  await page.goto(BASE + '/provider/eastside-plumbing'); await settle(page)
+  await go(page, BASE + '/onboarding'); await settle(page); await shot(page, 'mobile-onboarding')
+  await go(page, BASE + '/home'); await settle(page); await shot(page, 'mobile-home')
+  await go(page, BASE + '/category/plumbing'); await settle(page); await shot(page, 'mobile-providers')
+  await go(page, BASE + '/provider/eastside-plumbing'); await settle(page)
   await page.getByTestId('service-drain').tap(); await page.waitForTimeout(300)
   await shot(page, 'mobile-provider')
   await page.getByTestId('choose-time').tap()
@@ -54,16 +66,16 @@ async function screens(browser: Browser) {
   await page.waitForURL(/complete/); await settle(page)
   await page.getByTestId('star-5').tap(); await page.waitForTimeout(300)
   await shot(page, 'mobile-complete')
-  await page.goto(BASE + '/staff'); await settle(page); await shot(page, 'mobile-staff')
+  await go(page, BASE + '/staff'); await settle(page); await shot(page, 'mobile-staff')
   await page.getByTestId('job-job-1043').tap(); await page.waitForURL(/staff-job/); await settle(page); await shot(page, 'mobile-staff-job')
-  await page.goto(BASE + '/'); await settle(page); await shot(page, 'mobile-landing')
+  await go(page, BASE + '/'); await settle(page); await shot(page, 'mobile-landing')
   await ctx.close()
 
   const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' })
   const d = await desk.newPage()
-  await d.goto(BASE + '/'); await settle(d); await shot(d, 'desktop-landing')
+  await go(d, BASE + '/'); await settle(d); await shot(d, 'desktop-landing')
   await d.screenshot({ path: path.join(OUT, 'desktop-landing-full.png'), fullPage: true }); console.log('  ✓ desktop-landing-full')
-  await d.goto(BASE + '/home'); await settle(d); await shot(d, 'desktop-home')
+  await go(d, BASE + '/home'); await settle(d); await shot(d, 'desktop-home')
   await desk.close()
 }
 
@@ -75,7 +87,7 @@ async function video(browser: Browser) {
   const ctx = await phoneCtx(browser, dir)
   const page = await ctx.newPage()
   const pause = (ms: number) => page.waitForTimeout(ms)
-  await page.goto(BASE + '/onboarding', { waitUntil: 'load' })
+  await go(page, BASE + '/onboarding')
   await pause(1400)
   await page.getByTestId('onboarding-next').tap(); await pause(900)
   await page.getByTestId('onboarding-next').tap(); await pause(900)
@@ -91,7 +103,7 @@ async function video(browser: Browser) {
   await page.getByTestId('pay').tap(); await page.waitForURL(/tracking/)
   await page.getByTestId('tracking-headline').filter({ hasText: 'Arriving in' }).waitFor({ timeout: 15_000 })
   await pause(6500)
-  await page.goto(BASE + '/staff', { waitUntil: 'load' }); await pause(1800)
+  await go(page, BASE + '/staff'); await pause(1800)
   await ctx.close()
   const file = (await readdir(dir)).find((f) => f.endsWith('.webm'))
   if (file) await rename(path.join(dir, file), path.join(OUT, 'walkthrough.webm'))
