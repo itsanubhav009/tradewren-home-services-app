@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tradewren: booking app for home-services companies</title>
+<meta name="description" content="Tradewren is a booking app for home-services companies: upfront prices, arrival windows, checkout, live tracking and a staff mode for your crew. iOS, Android and web from one Expo codebase.">
+<link rel="canonical" href="https://tradewren-home-services-app.vercel.app/">
+<meta name="theme-color" content="#FFF8EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tradewren">
+<meta property="og:title" content="Tradewren: booking app for home-services companies">
+<meta property="og:description" content="Upfront prices, arrival windows, checkout, live tracking and staff mode. iOS, Android and web.">
+<meta property="og:image" content="https://tradewren-home-services-app.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/SpaceGrotesk-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/SpaceGrotesk-400.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:SG;src:url(/fonts/SpaceGrotesk-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:SG;src:url(/fonts/SpaceGrotesk-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(/fonts/SpaceGrotesk-700.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--ch:#1F1F1F;--ch2:#3A3733;--or:#FF6B2C;--ors:#FFE3D4;--rust:#B23F0B;--cr:#FFF8EE;--cr2:#F6EBDB;--paper:#fff;--line:#E7DAC6;--mu:#6B6259;--gr:#1E7A46;--grs:#DDF1E4;--bl:#1F5FAD;--bls:#E1ECFA}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cr);color:var(--ch);font:400 17px/1.55 SG,ui-sans-serif,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--cr);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ch);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-or{background:var(--or);border-color:var(--or);color:var(--ch)}
+.btn-dark{background:var(--ch);color:var(--cr)}
+.btn-ghost{background:transparent;color:var(--ch)}
+.btn-sm{min-height:48px;padding:0 16px;font-size:15px;border-radius:14px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+h3{font-size:19px;line-height:1.3;font-weight:700}
+.muted{color:var(--mu)}
+.hero{display:grid;gap:40px;padding:48px 0 64px;align-items:center}
+.hero p.lead{font-size:19px;color:var(--mu);margin-top:18px;max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stack{display:grid;gap:12px;max-width:440px;width:100%;justify-self:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}
+.dark{background:var(--ch);border-color:var(--ch);color:var(--cr)}
+.row{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:700;background:#FFD7C2;flex:none}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.b-v{background:var(--grs);color:var(--gr)}.b-i{background:var(--bls);color:var(--bl)}
+.eta{background:var(--or);color:var(--ch);border-radius:999px;padding:4px 10px;font-weight:700;font-size:14px}
+.bar{height:8px;border-radius:8px;background:var(--ch2);margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:var(--or);border-radius:8px}
+.windows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.win{border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;font-weight:600}
+.win.on{background:var(--or);border-color:var(--or)}.win.off{opacity:.45}
+section{padding:56px 0}
+.grid{display:grid;gap:12px;margin-top:28px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.ic{width:46px;height:46px;border-radius:13px;background:var(--ors);display:grid;place-items:center;flex:none}
+.steps{display:grid;gap:14px;margin-top:24px;counter-reset:s}
+.step{display:flex;align-items:center;gap:14px;font-weight:600;font-size:18px}
+.step::before{counter-increment:s;content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--ch);color:var(--cr);display:grid;place-items:center;font-weight:700;flex:none}
+.band{background:var(--ch);color:var(--cr);border-radius:28px;padding:36px 24px;display:grid;gap:16px}
+.band .muted{color:#D7CFC4}
+details{border-top:1px solid var(--line);padding:6px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;color:var(--rust)}details[open] summary::after{content:"–"}
+details p{padding:0 0 14px;color:var(--mu)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--mu)}
+@media (min-width:860px){.hero{grid-template-columns:1.15fr .85fr;padding:72px 0 88px}.grid{grid-template-columns:repeat(3,1fr)}.band{grid-template-columns:1.4fr auto;align-items:center;padding:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="btn btn-dark btn-sm" href="#main" style="position:absolute;left:-999px;top:8px" onfocus="this.style.left='12px'" onblur="this.style.left='-999px'">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="brand" href="/" aria-label="Tradewren home"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1F1F1F"/><path d="M8 12h16M16 12v12" stroke="#FF6B2C" stroke-width="3.2" stroke-linecap="round"/><circle cx="23" cy="21" r="3" fill="#FFF8EE"/></svg>Tradewren</a>
+  <a class="btn btn-dark btn-sm" href="/onboarding">Open the demo</a>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">Booking app for home-services companies</p>
+    <h1>Customers book. Your team shows up. Everyone knows when.</h1>
+    <p class="lead">Tradewren gives plumbers, electricians, cleaners and handymen their own app: upfront prices, two-hour arrival windows, checkout, live tracking and a staff mode for the crew.</p>
+    <div class="ctas">
+      <a class="btn btn-or" href="/onboarding" data-testid="cta-customer">Try the customer app →</a>
+      <a class="btn btn-ghost" href="/staff" data-testid="cta-staff">Open staff mode</a>
+    </div>
+    <p class="muted" style="margin-top:16px;font-size:15px">iOS, Android and web from one Expo codebase. The demo runs in your browser.</p>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="card dark"><div class="row" style="justify-content:space-between"><strong>Your pro is on the way</strong><span class="eta">ETA 12 min</span></div><div class="bar"><i></i></div></div>
+    <div class="card">
+      <div class="row"><div class="av">EP</div><div style="flex:1"><strong>Eastside Plumbing Co.</strong><div class="muted" style="font-size:15px">Unblock a drain · upfront</div></div><strong style="font-size:20px">$149</strong></div>
+      <div class="row" style="gap:6px;margin-top:12px"><span class="badge b-v">✓ Verified</span><span class="badge b-i">Insured</span></div>
+    </div>
+    <div class="card"><strong>Choose a time · Tomorrow</strong>
+      <div class="windows"><span class="win off">8–10 am</span><span class="win on">10–12 pm</span><span class="win">12–2 pm</span></div>
+    </div>
+  </div>
+</div>
+
+<section style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="eyebrow">What’s inside</p>
+  <h2 style="margin-top:10px;max-width:760px">Everything between “I need a plumber” and “job done”.</h2>
+  <div class="grid">
+    <div class="card feat"><span class="ic">💲</span><div><h3>Upfront prices</h3><p class="muted">Customers see the price before they book. No call-out surprises, no “from” ranges.</p></div></div>
+    <div class="card feat"><span class="ic">🗓</span><div><h3>Arrival windows</h3><p class="muted">Two-hour windows from real availability, picked in one bottom sheet.</p></div></div>
+    <div class="card feat"><span class="ic">💳</span><div><h3>Checkout</h3><p class="muted">Stripe behind an adapter: test mode for demos, live keys when you launch.</p></div></div>
+    <div class="card feat"><span class="ic">📍</span><div><h3>Live tracking</h3><p class="muted">A pin on the map with a live ETA, so nobody calls to ask where the tech is.</p></div></div>
+    <div class="card feat"><span class="ic">🔧</span><div><h3>Staff mode</h3><p class="muted">The crew sees the day’s jobs and taps through on the way, arrived, started, done.</p></div></div>
+    <div class="card feat"><span class="ic">✓</span><div><h3>Verified and insured</h3><p class="muted">Badges for checked ID, licence and liability cover. No fake star ratings.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">How a booking runs</p>
+  <div class="steps"><div class="step">Pick a service with a fixed price</div><div class="step">Choose a two-hour arrival window</div><div class="step">Pay securely, get a confirmation</div><div class="step">Track the van, then rate the job</div></div>
+</div></section>
+
+<section><div class="wrap" style="max-width:820px">
+  <h2>Questions</h2>
+  <div style="margin-top:20px">
+    <details><summary>Can it carry our brand?</summary><p>Yes. Colours, logo, services and prices are configuration, and each company gets its own App Store and Play Store listing through EAS builds.</p></details>
+    <details><summary>Does it show star ratings?</summary><p>Customers rate a job when it’s done and you see those ratings. The demo shows no public ratings because its businesses are sample data.</p></details>
+    <details><summary>How do payments work?</summary><p>Stripe Checkout behind an adapter. Without keys the demo simulates a test-mode payment end to end.</p></details>
+    <details><summary>Does it work offline?</summary><p>Bookings and the staff job list are stored on the device, so the app opens and shows your jobs without a connection.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="band">
+  <div><h2>See it from both sides.</h2><p class="muted" style="margin-top:8px">Book a sample job as a customer, then switch to staff mode and move it along.</p></div>
+  <a class="btn btn-or" href="/onboarding">Start the demo</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+  <p>Tradewren is a Boolean Works product · <a href="https://booleanworks.com">booleanworks.com</a></p>
+  <p>Demo app: businesses, people and payments are sample data.</p>
+</div></footer>
+</body>
+</html>

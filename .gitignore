@@ -41,3 +41,14 @@ example
 # generated native folders
 /ios
 /android
+
+# Tamagui compiler output
+.tamagui
+
+# env files (keep the example)
+.env*
+!.env.example
+
+# test output
+test-results
+playwright-report
