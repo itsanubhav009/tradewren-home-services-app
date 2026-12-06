@@ -19,7 +19,7 @@ const tone: Record<JobStatus, [string, string]> = {
 
 export default function Staff() {
   const jobs = useStaffJobs()
-  const present = new Set(jobs.map((j) => (j.day === 'Today' || j.day === 'Tomorrow' ? j.day : 'Later')))
+  const present = new Set<string>(jobs.map((j) => (j.day === 'Today' || j.day === 'Tomorrow' ? j.day : 'Later')))
   const days = ['Today', 'Tomorrow', 'Later'].filter((d) => present.has(d))
   const open = jobs.filter((j) => j.status !== 'complete')
   const earned = jobs.filter((j) => j.status === 'complete').reduce((s, j) => s + j.price, 0)
