@@ -7,6 +7,7 @@ import { XStack, YStack } from '@tamagui/stacks'
 import { Avatar, Badge, Card, Eyebrow, Footer, H1, H2, Muted, Screen, T, colors } from '@/components/ui'
 import { CategoryIcon, Icon, Logo } from '@/components/icons'
 import { categories, fromPrice, providers, usd } from '@/lib/data'
+import { Deferred } from '@/components/deferred'
 import { useStore } from '@/lib/store'
 
 export default function Home() {
@@ -78,6 +79,7 @@ export default function Home() {
         ))}
       </XStack>
 
+      <Deferred>
       <Eyebrow marginTop={26}>Available today</Eyebrow>
       <YStack marginTop={10} gap={10}>
         {providers.filter((p) => p.next.startsWith('Today') || p.next.startsWith('Within')).slice(0, 4).map((p) => (
@@ -97,6 +99,7 @@ export default function Home() {
         ))}
       </YStack>
       <Footer />
+      </Deferred>
     </Screen>
   )
 }
