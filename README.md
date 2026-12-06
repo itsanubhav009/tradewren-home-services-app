@@ -94,7 +94,15 @@ Nothing is required. See `.env.example`.
 
 Mobile, measured on the live web build with Lighthouse 13.7.
 
-LIGHTHOUSE_TABLE
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` landing (static) | 100 | 100 | 100 | 100 | 1.1 s | 0.016 |
+| `/home` (app) | 98 | 100 | 100 | 100 | 1.0 s | 0 |
+| `/provider/eastside-plumbing` | 98 | 100 | 100 | 100 | 1.0 s | 0 |
+| `/staff` | 97 | 100 | 100 | 100 | 0.9 s | 0 |
+| `/onboarding` | 98 | 100 | 100 | 100 | 0.9 s | 0 |
+
+Measured 6 December 2026. App screens carry the React Native Web runtime (about 200 ms of blocking time), so single runs vary by a few points; one early run of `/home` scored 71 on a slow connection and re-ran at 96–98.
 
 ## Image credits
 
