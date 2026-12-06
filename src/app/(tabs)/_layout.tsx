@@ -8,7 +8,7 @@ import { Icon } from '@/components/icons'
 
 const TabButton = forwardRef<ComponentRef<typeof Pressable>, TabTriggerSlotProps & { icon: 'home' | 'calendar' | 'wrench'; label: string }>(function TabButton({ isFocused, icon, label, ...props }, ref) {
   return (
-    <Pressable ref={ref} {...props} accessibilityRole="tab" accessibilityState={{ selected: isFocused }} style={{ flex: 1, minHeight: 60, alignItems: 'center', justifyContent: 'center' }} testID={`tab-${label.toLowerCase()}`}>
+    <Pressable ref={ref} {...props} role="tab" aria-selected={!!isFocused} style={{ flex: 1, minHeight: 60, alignItems: 'center', justifyContent: 'center' }} testID={`tab-${label.toLowerCase()}`}>
       <YStack alignItems="center" gap={3} paddingHorizontal={14} paddingVertical={6} borderRadius={14} backgroundColor={isFocused ? colors.orangeSoft : 'transparent'}>
         <Icon name={icon} size={22} color={isFocused ? colors.rust : colors.muted} />
         <T fontSize={12} lineHeight="14px" fontWeight={isFocused ? '700' : '500'} color={isFocused ? colors.rust : colors.muted}>{label}</T>
@@ -24,7 +24,7 @@ export default function TabsLayout() {
       <TabSlot style={{ flex: 1 }} />
       <TabList asChild>
         <XStack backgroundColor={colors.paper} borderTopWidth={1} borderColor={colors.line} paddingBottom={insets.bottom} paddingHorizontal={8} justifyContent="center">
-          <XStack width="100%" maxWidth={640} alignSelf="center">
+          <XStack width="100%" maxWidth={640} alignSelf="center" role="tablist">
             <TabTrigger name="home" href="/home" asChild><TabButton icon="home" label="Home" /></TabTrigger>
             <TabTrigger name="bookings" href="/bookings" asChild><TabButton icon="calendar" label="Bookings" /></TabTrigger>
             <TabTrigger name="staff" href="/staff" asChild><TabButton icon="wrench" label="Staff" /></TabTrigger>

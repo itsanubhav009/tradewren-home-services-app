@@ -31,9 +31,9 @@ export default function CategoryScreen() {
       <H1>{cat.name}</H1>
       <Muted marginTop={4}>{cat.blurb}. Prices are fixed before you book.</Muted>
       <XStack gap={8} marginTop={16} flexWrap="wrap">
-        <Pressable accessibilityRole="button" accessibilityState={{ selected: sort === 'soonest' }} onPress={() => setSort('soonest')} style={chip(sort === 'soonest')} testID="sort-soonest"><T fontWeight="600" fontSize={14} color={sort === 'soonest' ? colors.cream : colors.charcoal}>Soonest</T></Pressable>
-        <Pressable accessibilityRole="button" accessibilityState={{ selected: sort === 'price' }} onPress={() => setSort('price')} style={chip(sort === 'price')} testID="sort-price"><T fontWeight="600" fontSize={14} color={sort === 'price' ? colors.cream : colors.charcoal}>Lowest price</T></Pressable>
-        <Pressable accessibilityRole="switch" accessibilityState={{ checked: insuredOnly }} onPress={() => setInsuredOnly((v) => !v)} style={chip(insuredOnly)} testID="insured-only"><T fontWeight="600" fontSize={14} color={insuredOnly ? colors.cream : colors.charcoal}>Insured only</T></Pressable>
+        <Pressable role="button" aria-pressed={sort === 'soonest'} onPress={() => setSort('soonest')} style={chip(sort === 'soonest')} testID="sort-soonest"><T fontWeight="600" fontSize={14} color={sort === 'soonest' ? colors.cream : colors.charcoal}>Soonest</T></Pressable>
+        <Pressable role="button" aria-pressed={sort === 'price'} onPress={() => setSort('price')} style={chip(sort === 'price')} testID="sort-price"><T fontWeight="600" fontSize={14} color={sort === 'price' ? colors.cream : colors.charcoal}>Lowest price</T></Pressable>
+        <Pressable role="switch" aria-checked={insuredOnly} onPress={() => setInsuredOnly((v) => !v)} style={chip(insuredOnly)} testID="insured-only"><T fontWeight="600" fontSize={14} color={insuredOnly ? colors.cream : colors.charcoal}>Insured only</T></Pressable>
       </XStack>
       <YStack marginTop={16} gap={12} testID="provider-list">
         {list.length === 0 && <Card><T>No insured pros in this category yet. Turn off the filter to see everyone.</T></Card>}

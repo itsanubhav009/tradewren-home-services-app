@@ -1,12 +1,11 @@
 import '../../tamagui.generated.css'
 
-import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
 import { Platform } from 'react-native'
-import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { GestureRoot } from '@/components/gesture-root'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { TamaguiProvider } from '@tamagui/core'
 import { tamaguiConfig, colors } from '../../tamagui.config'
@@ -38,14 +37,12 @@ export default function RootLayout() {
   if (!loaded && Platform.OS !== 'web') return null
 
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.cream }}>
+    <GestureRoot>
       <SafeAreaProvider>
         <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
-          <BottomSheetModalProvider>
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.cream } }} />
-          </BottomSheetModalProvider>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.cream } }} />
         </TamaguiProvider>
       </SafeAreaProvider>
-    </GestureHandlerRootView>
+    </GestureRoot>
   )
 }

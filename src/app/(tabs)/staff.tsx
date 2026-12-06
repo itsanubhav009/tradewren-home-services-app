@@ -35,7 +35,7 @@ export default function Staff() {
           <T fontWeight="700" color={colors.muted} fontSize={14}>{d.toUpperCase()}</T>
           {jobs.filter((j) => (d === 'Later' ? j.day !== 'Today' && j.day !== 'Tomorrow' : j.day === d)).map((j) => (
             <Pressable key={j.id} accessibilityRole="link" onPress={() => router.push({ pathname: '/staff-job', params: { id: j.id } })} testID={`job-${j.id}`}>
-              <Card flexDirection="row" gap={12} alignItems="center" opacity={j.status === 'complete' ? 0.7 : 1}>
+              <Card flexDirection="row" gap={12} alignItems="center" backgroundColor={j.status === 'complete' ? colors.cream2 : colors.paper}>
                 <Avatar initials={j.initials} tone={colors.cream2} size={46} />
                 <YStack flex={1} gap={2}>
                   <T fontWeight="700" numberOfLines={1}>{j.service}</T>

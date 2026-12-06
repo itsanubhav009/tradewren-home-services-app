@@ -42,9 +42,9 @@ export default function Complete() {
       ) : (
         <YStack marginTop={22} gap={12}>
           <H2>How did it go?</H2>
-          <XStack gap={6} accessibilityRole="radiogroup" accessibilityLabel="Rate the job">
+          <XStack gap={6} role="radiogroup" aria-label="Rate the job">
             {[1, 2, 3, 4, 5].map((n) => (
-              <Pressable key={n} accessibilityRole="radio" accessibilityState={{ checked: stars === n }} accessibilityLabel={`${n} star${n > 1 ? 's' : ''}: ${labels[n]}`} onPress={() => setStars(n)} style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: n <= stars ? colors.orange : colors.paper, borderWidth: 1, borderColor: n <= stars ? colors.orange : colors.line }} testID={`star-${n}`}>
+              <Pressable key={n} role="radio" aria-checked={stars === n} accessibilityLabel={`${n} star${n > 1 ? 's' : ''}: ${labels[n]}`} onPress={() => setStars(n)} style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: n <= stars ? colors.orange : colors.paper, borderWidth: 1, borderColor: n <= stars ? colors.orange : colors.line }} testID={`star-${n}`}>
                 <Icon name={n <= stars ? 'starFill' : 'star'} size={26} color={colors.charcoal} />
               </Pressable>
             ))}
